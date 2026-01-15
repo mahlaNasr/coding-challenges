@@ -7,7 +7,7 @@ import sys
 
 def main(): 
  if len(sys.argv) != 3:
-  print("Error: please use './ccwc -c <filename>' format.", file=sys.stderr)
+  print("Error: please use './ccwc -<flag> <filename>' format.", file=sys.stderr)
   sys.exit(1)
   
  flag = sys.argv[1]
@@ -18,13 +18,22 @@ def main():
    # "rb" is for raw bytes, "r" is for text mode
    with open(filename, "rb") as f:
     byte_count = len(f.read())
-    
    print(f"{byte_count} {filename}")
+   
   except FileNotFoundError:
    print(f"Error: No such file or directory for {filename}", file=sys.stderr)
    sys.exit(1)
+ elif flag == "-l":
+   try:
+     with open(filename, "r") as f:
+       line_num = len(f.readlines())
+     print(f"{line_num} {filename}")
+     
+   except FileNotFoundError:
+     print(f"Error: No such file or ddirectory for {filename}", file=sys.stderr)
+     
  else:
-  print(f"Error: invalid flag '{flag}', it should be -c", file=sys.stderr)
+  print(f"Error: invalid flag '{flag}', it should be -c or -l", file=sys.stderr)
   sys.exit(1)
   
 
